@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — CheckYoSpecs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-container">
+    <section>
+      <h1 class="auth-title">Login</h1>
+      <p class="auth-subtitle">
+        Don't have an account yet? <a class="auth-link" href="register.html">Sign Up!</a>
+      </p>
+
+      <form id="loginForm" class="auth-form">
+        <div>
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" class="auth-input" type="email" placeholder="your@gmail.com" required />
+        </div>
+        <div>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" class="auth-input" type="password" placeholder="Enter 6 Character or more" required />
+        </div>
+        <div>
+          <a href="#" id="forgotLink" class="auth-link" style="font-size: 13px;">Forgot Password?</a>
+        </div>
+        <div id="authFeedback" class="auth-feedback"></div>
+        <button type="submit" class="btn btn-green auth-submit">LOGIN</button>
+      </form>
+
+      <p class="query-meta" style="margin-top: 14px;">
+        Demo admin: admin@checkyospecs.io / password123 &nbsp;•&nbsp; <a href="index.html" class="auth-link">Back to Home</a>
+      </p>
+    </section>
+
+    <aside class="brand-square">
+      <div class="brand-wordmark">CHECK<br />YO<br />SPECS</div>
+    </aside>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

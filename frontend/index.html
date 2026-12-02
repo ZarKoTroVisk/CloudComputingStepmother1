@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CheckYoSpecs — Game Compatibility Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <a href="index.html" class="brand-title">CheckYoSpecs</a>
+      <nav class="header-nav" id="headerNav">
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
+
+    <div id="apiBanner" class="status-banner"></div>
+
+    <!-- Section 1: Select Hardware -->
+    <section class="filter-card">
+      <h2 class="section-title">1. Select your hardware</h2>
+      <div class="filter-grid">
+        <div class="field-group">
+          <label class="field-label" for="cpuSelect">CPU</label>
+          <select id="cpuSelect" class="select-input"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gpuSelect">GPU</label>
+          <select id="gpuSelect" class="select-input"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ramSelect">RAM</label>
+          <select id="ramSelect" class="select-input"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="genreSelect">Genre (filter)</label>
+          <select id="genreSelect" class="select-input"></select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button id="checkBtn" class="btn btn-rose">Check supported games</button>
+        <span id="queryMeta" class="query-meta">Connecting to backend...</span>
+      </div>
+    </section>
+
+    <!-- Section 2: Supported Games List (10 per page) -->
+    <section>
+      <h2 class="section-title">2. Games (10 per page)</h2>
+      <div id="gamesList" class="games-list"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <!-- Section 3: Live Game Detail (Updates immediately when clicking any game row above) -->
+    <section id="detailSection">
+      <h2 class="section-title">3. Game detail: spec comparison and performance demo</h2>
+      <div class="detail-grid">
+        <!-- Left Card: Hardware Spec Comparison -->
+        <div class="detail-card">
+          <div class="detail-card-head">
+            <h3 class="detail-card-title">Hardware Spec Comparison</h3>
+            <span id="detailRigLabel" class="detail-meta-mono">--</span>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Minimum</th>
+                  <th>Recommended</th>
+                  <th>Your Spec</th>
+                </tr>
+              </thead>
+              <tbody id="specTableBody">
+                <tr>
+                  <td>CPU Score</td>
+                  <td class="mono">--</td>
+                  <td class="mono">--</td>
+                  <td class="mono">--</td>
+                </tr>
+                <tr>
+                  <td>GPU Score</td>
+                  <td class="mono">--</td>
+                  <td class="mono">--</td>
+                  <td class="mono">--</td>
+                </tr>
+                <tr>
+                  <td>RAM</td>
+                  <td class="mono">-- GB</td>
+                  <td class="mono">-- GB</td>
+                  <td class="mono">-- GB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="verdictBar" class="verdict-bar">
+            <span id="verdictTitle">Select a game above</span>
+            <span id="verdictTier" class="detail-meta-mono" style="color: inherit;">--</span>
+          </div>
+        </div>
+
+        <!-- Right Card: Performance Demo Preview -->
+        <div class="detail-card">
+          <div class="detail-card-head">
+            <h3 class="detail-card-title">Performance Demo Preview</h3>
+            <span class="detail-meta-mono">Loads within 30s</span>
+          </div>
+
+          <div class="demo-viewport">
+            <div class="demo-hud">
+              <span id="demoPreset" class="demo-preset">1080p • High Preset</span>
+              <span id="demoFps" class="demo-fps">LIVE: -- FPS</span>
+            </div>
+
+            <div class="demo-center">
+              <button id="playDemoBtn" class="play-circle" title="Play / Pause Performance Demo">
+                <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 5.5L19 12L8 18.5V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span id="demoCaption" class="demo-caption">Gameplay Benchmark Illustration / Clip</span>
+            </div>
+
+            <div>
+              <div class="scrub-track">
+                <div id="scrubFill" class="scrub-fill"></div>
+              </div>
+              <div class="time-row">
+                <span id="timeCurrent">0:14</span>
+                <span id="timeTotal">0:45</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

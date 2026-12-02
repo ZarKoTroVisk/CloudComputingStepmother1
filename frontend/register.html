@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — CheckYoSpecs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-container">
+    <section>
+      <h1 class="auth-title">Register</h1>
+      <p class="auth-subtitle">
+        Already have an account? <a class="auth-link" href="login.html">Sign In!</a>
+      </p>
+
+      <form id="registerForm" class="auth-form">
+        <div>
+          <label for="regEmail">Email Address</label>
+          <input id="regEmail" class="auth-input" type="email" placeholder="your@gmail.com" required />
+        </div>
+        <div>
+          <label for="regPassword">Password</label>
+          <input id="regPassword" class="auth-input" type="password" placeholder="Enter 6 Character or more" minlength="6" required />
+        </div>
+        <div>
+          <label for="regConfirm">Confirm Password</label>
+          <input id="regConfirm" class="auth-input" type="password" placeholder="Enter 6 Character or more" minlength="6" required />
+        </div>
+        <div id="authFeedback" class="auth-feedback"></div>
+        <button type="submit" class="btn btn-green auth-submit">Register!</button>
+      </form>
+
+      <p class="query-meta" style="margin-top: 14px;">
+        <a href="index.html" class="auth-link">Back to Home</a>
+      </p>
+    </section>
+
+    <aside class="brand-square">
+      <div class="brand-wordmark">CHECK<br />YO<br />SPECS</div>
+    </aside>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

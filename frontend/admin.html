@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CheckYoSpecs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="top-header">
+      <span class="brand-title">Admin dashboard</span>
+      <nav class="header-nav">
+        <a href="index.html">User view</a>
+        <button id="logoutBtn" class="link-btn">Logout</button>
+      </nav>
+    </header>
+
+    <div id="adminBanner" class="status-banner"></div>
+
+    <!-- Toolbar -->
+    <div class="admin-toolbar">
+      <input id="searchInput" class="text-input admin-search" type="text" placeholder="Search games..." />
+      <button id="addGameBtn" class="btn btn-rose">+ Add game</button>
+    </div>
+
+    <!-- Games CRUD Table -->
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th style="width: 72px;">ID</th>
+            <th>Title</th>
+            <th style="width: 140px;">Genre</th>
+            <th style="width: 150px;">Min GPU</th>
+            <th style="width: 150px;">Rec GPU</th>
+            <th style="width: 130px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Add or Edit Form -->
+    <section class="admin-form-card">
+      <h2 id="formHeading" class="section-title">Add or edit form</h2>
+      <form id="gameForm">
+        <div class="admin-form-grid">
+          <input id="fTitle" class="plum-input" type="text" placeholder="Title" required />
+          <input id="fGenre" class="plum-input" type="text" placeholder="Genre" required />
+          <input id="fYear" class="plum-input" type="number" placeholder="Release year" />
+          <input id="fMinSpecs" class="plum-input" type="text" placeholder="Min CPU / GPU / RAM (e.g. 4000 / GTX 1050 / 8)" />
+          <input id="fRecSpecs" class="plum-input" type="text" placeholder="Rec CPU / GPU / RAM (e.g. 9000 / RTX 2060 / 16)" />
+          <input id="fDemoFps" class="plum-input" type="text" placeholder="Demo URL and FPS (e.g. https://... | 120)" />
+        </div>
+        <div class="form-btn-row">
+          <button type="submit" class="btn btn-rose">Save</button>
+          <button type="button" id="cancelBtn" class="btn btn-rose" style="opacity: 0.85;">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

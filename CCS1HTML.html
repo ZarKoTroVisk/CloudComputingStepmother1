@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="checkBackend()">Test Back-End</button>
+  <pre id="output"></pre>
+  <script>
+    async function checkBackend() {
+      const res = await fetch("http://localhost:5000/api/health");
+      const json = await res.json();
+      document.getElementById("output").textContent = JSON.stringify(json, null, 2);
+    }
+  </script>
+</body>
+</html>

@@ -42,13 +42,18 @@ const els = {
 
 function renderAuthNav() {
   const raw = localStorage.getItem("checkyospecs_user");
+  const baseLinks = `
+    <a href="index.html" class="nav-active">Home</a>
+    <a href="profiles.html">Team Profiles</a>
+  `;
   if (!raw) {
-    els.headerNav.innerHTML = `<a href="login.html">Login</a>`;
+    els.headerNav.innerHTML = `${baseLinks}<a href="login.html">Login</a>`;
     return;
   }
   const user = JSON.parse(raw);
   const adminLink = user.role === "admin" ? `<a href="admin.html">Admin dashboard</a>` : "";
   els.headerNav.innerHTML = `
+    ${baseLinks}
     <span>${user.email}</span>
     ${adminLink}
     <button class="link-btn" id="logoutBtn">Logout</button>

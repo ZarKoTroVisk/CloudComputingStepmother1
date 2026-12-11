@@ -26,3 +26,9 @@
 ## Demo Credentials
 - **Admin:** `admin@checkyospecs.io` / `password123`
 - **User:** `user@checkyospecs.io` / `password123`
+
+Group 4 Members
+Farrell Jeremiah Nusah (103012440009)
+Putu Argya Deriandra (103012440010)
+Hafizh Azrial (103012440017)
+Muhammad Hadyan Ghossan Susilo (103012440008)

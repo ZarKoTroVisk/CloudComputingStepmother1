@@ -1,8 +1,3 @@
-"""
-CheckYoSpecs Flask Back-End (HTTP JSON API).
-Aligned with CCS1.py (Flask + CORS on port 5000) using hardcoded dict/JSON data.
-"""
-
 import math
 from flask import Flask, jsonify, request
 from flask_cors import CORS
@@ -16,21 +11,21 @@ def find_cpu(model_name: str):
     for item in HARDWARE_SPECS["cpus"]:
         if item["model_name"].lower() == (model_name or "").lower():
             return item
-    return HARDWARE_SPECS["cpus"][1]  # Default: Ryzen 3
+    return HARDWARE_SPECS["cpus"][1]  
 
 
 def find_gpu(model_name: str):
     for item in HARDWARE_SPECS["gpus"]:
         if item["model_name"].lower() == (model_name or "").lower():
             return item
-    return HARDWARE_SPECS["gpus"][2]  # Default: GTX 1650
+    return HARDWARE_SPECS["gpus"][2]  
 
 
 def find_ram(model_name: str):
     for item in HARDWARE_SPECS["rams"]:
         if item["model_name"].lower() == (model_name or "").lower():
             return item
-    return HARDWARE_SPECS["rams"][1]  # Default: 8 GB
+    return HARDWARE_SPECS["rams"][1]  
 
 
 def evaluate_game(game: dict, cpu: dict, gpu: dict, ram: dict) -> dict:
@@ -60,7 +55,7 @@ def evaluate_game(game: dict, cpu: dict, gpu: dict, ram: dict) -> dict:
         tier = "Unsupported"
         preset = "Low"
 
-    # Scale FPS smoothly relative to baseline Ryzen 3 (8450) + GTX 1650 (7820)
+    # Scale FPS smoothly 
     gpu_ratio = u_gpu / 7820.0
     cpu_ratio = u_cpu / 8450.0
     perf_factor = min(2.4, max(0.25, 0.7 * gpu_ratio + 0.3 * cpu_ratio))
@@ -102,7 +97,7 @@ def evaluate_game(game: dict, cpu: dict, gpu: dict, ram: dict) -> dict:
     }
 
 
-# --- Baseline endpoints from CCS1.py ---
+#Baseline endpoints
 @app.route("/api/health", methods=["GET"])
 def health():
     return jsonify({"status": "ok", "message": "Back-end is running"}), 200
@@ -114,7 +109,7 @@ def echo():
     return jsonify({"received": data}), 200
 
 
-# --- Hardware & Game Compatibility Endpoints ---
+# Hardware & Game Compatibility Endpoints
 @app.route("/api/specs", methods=["GET"])
 def get_specs():
     genres = sorted({g["genre"] for g in GAMES.values()})
@@ -185,7 +180,7 @@ def get_game_detail(game_id):
     return jsonify(detail), 200
 
 
-# --- Auth Endpoints (In-Memory Users Dict) ---
+#Auth Endpoints (In-Memory Users Dict) 
 @app.route("/api/auth/login", methods=["POST"])
 def login():
     body = request.get_json() or {}
@@ -223,7 +218,7 @@ def register():
     return jsonify({"ok": True, "email": email, "role": "user"}), 201
 
 
-# --- Admin CRUD Endpoints ---
+# CRUD Endpoints 
 @app.route("/api/admin/games", methods=["GET"])
 def admin_list_games():
     q = (request.args.get("q") or "").strip().lower()

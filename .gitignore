@@ -1,15 +1,28 @@
-# Python
+# Python & Virtual Environments
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
 .venv/
 venv/
+env/
+
+# Environment Variables & Secrets (Twelve-Factor III. Config)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
 
 # Node / Vite
 node_modules/
 dist/
 dist-ssr/
 *.local
+
+# OS, IDE & Packaging Artifacts
 .DS_Store
+*.zip
 
 # Vercel
 .vercel

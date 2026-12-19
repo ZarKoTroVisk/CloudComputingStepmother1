@@ -1,1 +1,15 @@
-backend/__pycache__/ 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+
+# Vercel
+.vercel

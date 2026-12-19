@@ -1,10 +1,17 @@
 import math
 from flask import Flask, jsonify, request
-from flask_cors import CORS
-from data import HARDWARE_SPECS, GAMES, USERS
+try:
+    from flask_cors import CORS
+except ImportError:
+    CORS = None
+try:
+    from backend.data import HARDWARE_SPECS, GAMES, USERS
+except ImportError:
+    from data import HARDWARE_SPECS, GAMES, USERS
 
 app = Flask(__name__)
-CORS(app)  # Allow front-end browser HTTP requests
+if CORS:
+    CORS(app)  # Allow front-end browser HTTP requests
 
 
 def find_cpu(model_name: str):

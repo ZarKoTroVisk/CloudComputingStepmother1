@@ -1,7 +1,11 @@
 """
-Hardcoded persistence data (JSON/dict) for CheckYoSpecs.
+In-memory persistence data (JSON/dict) for CheckYoSpecs.
 No external database is used per course requirements.
 """
+try:
+    from backend.config import Config
+except ImportError:
+    from config import Config
 
 HARDWARE_SPECS = {
     "cpus": [
@@ -232,16 +236,16 @@ GAMES = {
     },
 }
 
-# Hardcoded in-memory users for Login / Register
+# In-memory users seeded from environment variables (Twelve-Factor: Config)
 USERS = {
-    "admin@checkyospecs.io": {
-        "email": "admin@checkyospecs.io",
-        "password": "password123",
+    Config.ADMIN_EMAIL: {
+        "email": Config.ADMIN_EMAIL,
+        "password": Config.ADMIN_PASSWORD,
         "role": "admin",
     },
-    "user@checkyospecs.io": {
-        "email": "user@checkyospecs.io",
-        "password": "password123",
+    Config.DEMO_USER_EMAIL: {
+        "email": Config.DEMO_USER_EMAIL,
+        "password": Config.DEMO_USER_PASSWORD,
         "role": "user",
     },
 }

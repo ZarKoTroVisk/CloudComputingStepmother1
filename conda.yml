@@ -1,6 +1,8 @@
 # Conda environment specification (Twelve-Factor App: II. Dependencies)
+# Reference: https://www.youtube.com/watch?v=EvkK3VhCloQ
 # Usage:
 #   conda env create --file=conda.yml
+#   conda env list
 #   conda activate checkyospecs
 name: checkyospecs
 channels:
@@ -17,4 +19,5 @@ dependencies:
       - itsdangerous==2.2.0
       - Jinja2==3.1.6
       - MarkupSafe==3.0.4
+      - python-dotenv==1.0.1
       - Werkzeug==3.1.9

@@ -1,10 +1,11 @@
 import math
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from config import Config
 from data import HARDWARE_SPECS, GAMES, USERS
 
 app = Flask(__name__)
-CORS(app)  # Allow front-end browser HTTP requests
+CORS(app, resources={r"/api/*": {"origins": Config.CORS_ORIGINS}})  # Configured via .env
 
 
 def find_cpu(model_name: str):
@@ -100,7 +101,12 @@ def evaluate_game(game: dict, cpu: dict, gpu: dict, ram: dict) -> dict:
 #Baseline endpoints
 @app.route("/api/health", methods=["GET"])
 def health():
-    return jsonify({"status": "ok", "message": "Back-end is running"}), 200
+    return jsonify({
+        "status": "ok",
+        "message": "Back-end is running",
+        "environment": Config.APP_ENV,
+        "port": Config.FLASK_PORT,
+    }), 200
 
 
 @app.route("/api/echo", methods=["POST"])
@@ -134,7 +140,7 @@ def get_games():
     ram = find_ram(request.args.get("ram", "8 GB"))
     genre = request.args.get("genre", "All")
     page = max(1, int(request.args.get("page", 1)))
-    limit = max(1, min(20, int(request.args.get("limit", 10))))
+    limit = max(1, min(20, int(request.args.get("limit", Config.DEFAULT_PAGE_LIMIT))))
     include_unsupported = request.args.get("include_unsupported", "false").lower() == "true"
 
     evaluated = []
@@ -301,4 +307,4 @@ def admin_delete_game(game_id):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host=Config.FLASK_HOST, port=Config.FLASK_PORT, debug=Config.FLASK_DEBUG)

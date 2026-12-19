@@ -1,7 +1,4 @@
-"""
-Hardcoded persistence data (JSON/dict) for CheckYoSpecs.
-No external database is used per course requirements.
-"""
+from config import Config
 
 HARDWARE_SPECS = {
     "cpus": [
@@ -27,8 +24,7 @@ HARDWARE_SPECS = {
     ],
 }
 
-# Initial 10 games matching the CheckYoSpecs Figma wireframes.
-# Scores are calibrated so default rig (Ryzen 3 / GTX 1650 / 8 GB) matches Screen 1 badges.
+
 GAMES = {
     "G01": {
         "game_id": "G01",
@@ -232,16 +228,16 @@ GAMES = {
     },
 }
 
-# Hardcoded in-memory users for Login / Register
+# In-memory users seeded from environment variables (Twelve-Factor: Config)
 USERS = {
-    "admin@checkyospecs.io": {
-        "email": "admin@checkyospecs.io",
-        "password": "password123",
+    Config.ADMIN_EMAIL: {
+        "email": Config.ADMIN_EMAIL,
+        "password": Config.ADMIN_PASSWORD,
         "role": "admin",
     },
-    "user@checkyospecs.io": {
-        "email": "user@checkyospecs.io",
-        "password": "password123",
+    Config.DEMO_USER_EMAIL: {
+        "email": Config.DEMO_USER_EMAIL,
+        "password": Config.DEMO_USER_PASSWORD,
         "role": "user",
     },
 }

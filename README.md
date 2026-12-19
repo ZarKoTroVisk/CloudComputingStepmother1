@@ -1,34 +1,53 @@
-# CloudComputingStepmother1
+# CheckYoSpecs — CloudComputingStepmother1
+
+**CAK3EAB3 — Distributed and Cloud Computing (Group 4, Telkom University)**
 
 ## Structure
-- `backend/app.py` — Flask REST API (`http://localhost:5000`) with `flask-cors`
-- `backend/data.py` — Hardcoded `HARDWARE_SPECS`, `GAMES` (`G01`–`G10`), and `USERS` dicts
-- `frontend/index.html` + `app.js` — Main User Dashboard (clicking any game immediately updates FPS & spec comparison below)
-- `frontend/login.html`, `register.html`, `auth.js` — Login & Register screens
-- `frontend/admin.html` + `admin.js` — Admin CRUD Dashboard
-- `frontend/styles.css` — Design System (`#1D356D`, `#52366F`, `#86396E`, `#C23E73`, `Inter`, `JetBrains Mono`)
+- `backend/app.py` — Flask REST API using environment-based configuration (`Config`)
+- `backend/config.py` — Loads development/production configuration from `.env` (`python-dotenv`)
+- `backend/.env.example` — Documented environment variable template (Twelve-Factor: **Config**)
+- `backend/environment.yml` — Conda dependency manifest (Twelve-Factor: **Dependencies**)
+- `backend/requirements.txt` — Pinned pip dependency manifest
+- `backend/data.py` — In-memory `HARDWARE_SPECS`, `GAMES` (`G01`–`G10`), and env-configured `USERS`
+- `frontend/` — HTML/CSS/JS views (`index.html`, `profiles.html`, `login.html`, `register.html`, `admin.html`)
 
-## Quick Start
-1. **Run the Flask Backend:**
+## Twelve-Factor App Implementation (Assignment 13 — Q3)
+1. **Codebase:** Single codebase tracked in Git on GitHub with clean `.gitignore` (excluding `.env`, `venv/`, and `__pycache__/`). The exact same code deploys to development or production without code changes.
+2. **Dependencies:** Explicitly declared and isolated via Conda (`backend/environment.yml`) and pinned pip versions (`backend/requirements.txt`).
+3. **Config (Development Configuration):** All environment-specific settings (`APP_ENV`, `FLASK_HOST`, `FLASK_PORT`, `FLASK_DEBUG`, `CORS_ORIGINS`, `DEFAULT_PAGE_LIMIT`, and demo auth credentials) are stored in `backend/.env` (templated by `backend/.env.example`) and loaded via `backend/config.py`.
+
+## Quick Start (Using Conda — Recommended)
+1. **Create & activate the isolated Conda environment:**
    ```bash
    cd backend
-   pip install -r requirements.txt
+   conda env create --file=environment.yml
+   conda env list
+   conda activate checkyospecs
+   ```
+2. **Configure development environment variables:**
+   ```bash
+   copy .env.example .env
+   ```
+3. **Run the Flask Backend:**
+   ```bash
    python app.py
    ```
-2. **Run the Frontend:**
-   Open `frontend/index.html` directly in your browser, or serve it with:
+   Verify config is active at `http://localhost:5000/api/health`.
+4. **Run the Frontend (in a second terminal):**
    ```bash
    cd frontend
    python -m http.server 8000
    ```
-   Then open `http://localhost:8000`.
+   Open `http://localhost:8000` in your browser.
 
-## Demo Credentials
+*(Alternative without Conda: `py -m pip install -r backend/requirements.txt` then `py backend/app.py`.)*
+
+## Demo Credentials (Default `.env.example`)
 - **Admin:** `admin@checkyospecs.io` / `password123`
 - **User:** `user@checkyospecs.io` / `password123`
 
-Group 4 Members
-Farrell Jeremiah Nusah (103012440009)
-Putu Argya Deriandra (103012440010)
-Hafizh Azrial (103012440017)
-Muhammad Hadyan Ghossan Susilo (103012440008)
+## Group 4 Members
+- Farrell Jeremiah Nusah (103012440009)
+- Putu Argya Deriandra (103012440010)
+- Hafizh Azrial (103012440017)
+- Muhammad Hadyan Ghossan Susilo (103012440008)

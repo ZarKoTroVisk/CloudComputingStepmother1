@@ -1,1 +1,16 @@
-backend/__pycache__/ 
+# Python bytecode & cache
+**/__pycache__/
+*.py[cod]
+
+# Virtual environments (isolated locally, never committed)
+venv/
+.venv/
+backend/venv/
+
+# Environment configuration / secrets (commit .env.example instead)
+.env
+backend/.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db

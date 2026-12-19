@@ -1,0 +1,17 @@
+# Twelve-Factor App — Principle II: Dependencies (Conda Environment Manifest)
+# Reference: https://www.youtube.com/watch?v=EvkK3VhCloQ
+# Create environment:  conda env create --file=environment.yml
+# Verify environments: conda env list
+# Activate:            conda activate checkyospecs
+
+name: checkyospecs
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - flask==3.1.3
+      - flask-cors==6.0.5
+      - python-dotenv==1.0.1
